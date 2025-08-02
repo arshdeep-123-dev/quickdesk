@@ -1,0 +1,46 @@
+/* Smooth hover animations for all clickable elements */
+button, a {
+    transition: all 0.2s ease-in-out;
+}
+
+/* Scale buttons and cards slightly on hover */
+button:hover, a:hover, .hover-card:hover {
+    transform: scale(1.03);
+}
+
+/* Glow effect for primary buttons */
+button {
+    box-shadow: 0px 2px 6px rgba(0, 0, 0, 0.1);
+}
+button:hover {
+    box-shadow: 0px 4px 10px rgba(0, 0, 0, 0.2);
+}
+
+/* Focus outline for inputs */
+input:focus, select:focus, textarea:focus {
+    outline: none;
+    box-shadow: 0 0 0 3px rgba(59, 130, 246, 0.5);
+}
+
+/* Smooth fade-in for pages */
+body {
+    animation: fadeIn 0.3s ease-in-out;
+}
+@keyframes fadeIn {
+    from { opacity: 0; }
+    to { opacity: 1; }
+}
+
+/* Category badges color system */
+.badge-technical { background-color: #3b82f6; color: white; }
+.badge-billing { background-color: #f59e0b; color: white; }
+.badge-general { background-color: #10b981; color: white; }
+.badge-other { background-color: #6b7280; color: white; }
+
+/* Status badge animation when changed */
+.status-badge {
+    transition: background-color 0.3s ease, transform 0.2s ease;
+}
+.status-badge:hover {
+    transform: scale(1.05);
+}

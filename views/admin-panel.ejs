@@ -2,43 +2,66 @@
 <html>
 <head>
     <title>Admin Panel</title>
+    <link rel="preload" href="/styles/global.css" as="style">
+    <link rel="stylesheet" href="/styles/global.css">
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="p-6 bg-gray-100">
-    <h1 class="text-2xl mb-4">Admin Panel - <%= user.name %></h1>
+<body class="bg-gray-100 p-6">
 
-    <h2 class="text-xl mb-2">Users</h2>
-    <table class="w-full bg-white shadow-md rounded mb-6">
-        <thead class="bg-gray-200">
-            <tr>
-                <th class="p-2">Name</th>
-                <th class="p-2">Email</th>
-                <th class="p-2">Role</th>
-            </tr>
-        </thead>
-        <tbody>
-            <% users.forEach(u => { %>
-                <tr class="border-b">
-                    <td class="p-2"><%= u.name %></td>
-                    <td class="p-2"><%= u.email %></td>
-                    <td class="p-2"><%= u.role %></td>
+    <h1 class="text-2xl font-bold mb-6">Admin Panel - <%= user.name %></h1>
+
+    <a href="/admin/dashboard" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded inline-block mb-4">
+        View Dashboard
+    </a>
+
+
+    <!-- Users Section -->
+    <div class="bg-white p-6 rounded shadow mb-8">
+        <h2 class="text-xl font-semibold mb-4">All Users</h2>
+        <table class="w-full border-collapse">
+            <thead>
+                <tr class="bg-gray-200 text-left">
+                    <th class="p-2 border">Name</th>
+                    <th class="p-2 border">Email</th>
+                    <th class="p-2 border">Role</th>
                 </tr>
+            </thead>
+            <tbody>
+                <% users.forEach(u => { %>
+                    <tr class="hover:bg-gray-50">
+                        <td class="p-2 border"><%= u.name %></td>
+                        <td class="p-2 border"><%= u.email %></td>
+                        <td class="p-2 border"><%= u.role %></td>
+                    </tr>
+                <% }) %>
+            </tbody>
+        </table>
+    </div>
+
+    <!-- Categories Section -->
+    <div class="bg-white p-6 rounded shadow mb-8">
+        <h2 class="text-xl font-semibold mb-4">Manage Categories</h2>
+        <form action="/admin/categories" method="POST" class="flex flex-wrap gap-2 mb-4">
+            <input type="text" name="name" placeholder="Category Name" class="border p-2 rounded flex-1" required>
+            <input type="text" name="description" placeholder="Description" class="border p-2 rounded flex-1">
+            <button class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded">Add</button>
+        </form>
+        <ul class="bg-gray-50 rounded p-4">
+            <% categories.forEach(c => { %>
+                <li class="border-b last:border-none py-2">
+                    <span class="font-semibold"><%= c.name %></span> - <%= c.description %>
+                </li>
             <% }) %>
-        </tbody>
-    </table>
+        </ul>
+    </div>
 
-    <h2 class="text-xl mb-2">Categories</h2>
-    <form action="/admin/categories" method="POST" class="mb-4">
-        <input type="text" name="name" placeholder="Category Name" class="border p-2 mr-2" required>
-        <input type="text" name="description" placeholder="Description" class="border p-2 mr-2">
-        <button class="bg-green-500 text-white px-4 py-2 rounded">Add</button>
-    </form>
+    <!-- Role Upgrade Requests Link -->
+    <div class="bg-white p-6 rounded shadow">
+        <h2 class="text-xl font-semibold mb-4">Role Upgrade Requests</h2>
+        <a href="/admin/requests" class="bg-blue-500 hover:bg-blue-600 text-white px-4 py-2 rounded inline-block">
+            View Requests
+        </a>
+    </div>
 
-    <ul class="bg-white p-4 rounded shadow-md">
-        <% categories.forEach(c => { %>
-            <li class="border-b p-2"><%= c.name %> - <%= c.description %></li>
-        <% }) %>
-    </ul>
 </body>
 </html>
-

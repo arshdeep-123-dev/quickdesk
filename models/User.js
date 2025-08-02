@@ -17,8 +17,12 @@ const UserSchema = new mongoose.Schema({
     },
     role: {
         type: String,
-        enum: ["end-user", "agent", "admin"],
-        default: "end-user"
+        enum: ["admin", "agent", "customer", "end-user"],
+        default: "customer"
+    },
+    upgradeRequest: { //  New field
+        type: String,
+        default: null
     }
 }, { timestamps: true });
 
@@ -30,9 +34,12 @@ UserSchema.pre("save", async function (next) {
     next();
 });
 
+
 // Compare password
 UserSchema.methods.matchPassword = async function (enteredPassword) {
     return await bcrypt.compare(enteredPassword, this.password);
 };
+
+
 
 module.exports = mongoose.model("User", UserSchema);

@@ -1,17 +1,72 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Create Ticket</title>
+    <title>Create Ticket - QuickDesk</title>
+    <link rel="preload" href="/styles/global.css" as="style">
+    <link rel="stylesheet" href="/styles/global.css">
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-gray-100 flex justify-center items-center h-screen">
-    <form action="/tickets/create" method="POST" enctype="multipart/form-data" class="bg-white p-8 shadow-md rounded w-1/3">
-        <h1 class="text-2xl mb-4">Create Ticket</h1>
-        <input type="text" name="title" placeholder="Title" class="border p-2 w-full mb-4" required>
-        <textarea name="description" placeholder="Description" class="border p-2 w-full mb-4" required></textarea>
-        <input type="text" name="category" placeholder="Category" class="border p-2 w-full mb-4" required>
-        <input type="file" name="attachment" class="mb-4">
-        <button class="bg-blue-500 text-white px-4 py-2 rounded">Submit</button>
-    </form>
+<body class="bg-gradient-to-br from-blue-50 to-indigo-100 min-h-screen flex items-center justify-center p-6">
+
+    <div class="bg-white w-full max-w-2xl rounded-2xl shadow-xl p-8 border border-gray-100 hover:shadow-2xl transition">
+
+        <!-- Header -->
+        <div class="text-center mb-8">
+            <h1 class="text-3xl font-extrabold text-blue-700">🎫 Submit a New Ticket</h1>
+            <p class="text-gray-500 mt-2">Please fill out the details below and our support team will assist you shortly.</p>
+        </div>
+
+        <!-- Form -->
+        <form action="/tickets/create" method="POST" enctype="multipart/form-data" class="space-y-6">
+
+            <!-- Title -->
+            <div>
+                <label class="block font-semibold mb-2 text-gray-700">Title</label>
+                <input type="text" name="title" placeholder="E.g. Website not loading"
+                    class="border border-gray-300 p-3 w-full rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition" required>
+            </div>
+
+            <!-- Description -->
+            <div>
+                <label class="block font-semibold mb-2 text-gray-700">Description</label>
+                <textarea name="description" placeholder="Describe your issue in detail..."
+                    class="border border-gray-300 p-3 w-full rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition"
+                    rows="5" required></textarea>
+            </div>
+
+            <!-- Category -->
+            <div>
+                <label class="block font-semibold mb-2 text-gray-700">Category</label>
+                <select name="category"
+                    class="border border-gray-300 p-3 w-full rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-blue-500 outline-none transition" required>
+                    <option value="">-- Select Category --</option>
+                    <option>Technical</option>
+                    <option>Billing</option>
+                    <option>General</option>
+                    <option>Other</option>
+                </select>
+            </div>
+
+            <!-- Attachment -->
+            <div>
+                <label class="block font-semibold mb-2 text-gray-700">Attachment (optional)</label>
+                <input type="file" name="attachment"
+                    class="block w-full text-sm text-gray-600 border border-gray-300 rounded-lg p-2 cursor-pointer focus:outline-none focus:ring-2 focus:ring-blue-500">
+                <p class="text-xs text-gray-400 mt-1">Accepted formats: JPG, PNG, PDF, DOCX</p>
+            </div>
+
+            <!-- Buttons -->
+            <div class="flex justify-between items-center mt-6">
+                <a href="/tickets"
+                   class="px-5 py-2.5 bg-gray-200 hover:bg-gray-300 rounded-lg text-gray-700 font-medium transition">⬅ Back</a>
+
+                <button
+                    class="bg-gradient-to-r from-blue-500 to-indigo-600 hover:from-blue-600 hover:to-indigo-700 text-white px-6 py-3 rounded-lg font-semibold shadow-md transition transform hover:scale-[1.03] active:scale-[0.98]">
+                    🚀 Submit Ticket
+                </button>
+            </div>
+        </form>
+    </div>
+
 </body>
 </html>

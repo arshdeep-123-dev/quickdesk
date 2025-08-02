@@ -28,11 +28,17 @@ router.post("/login", async (req, res) => {
         if (!user || !(await user.matchPassword(password))) {
             return res.send("Invalid credentials");
         }
-        const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, {
-            expiresIn: "1d"
-        });
+        const token = jwt.sign({ id: user._id }, process.env.JWT_SECRET, { expiresIn: "1d" });
         res.cookie("token", token, { httpOnly: true });
-        res.redirect("/tickets");
+
+        // Role-based redirect
+        if (user.role === "admin") {
+            res.redirect("/admin");
+        } else if (user.role === "agent") {
+            res.redirect("/tickets/agent");
+        } else {
+            res.redirect("/tickets");
+        }
     } catch (err) {
         res.send("Error: " + err.message);
     }

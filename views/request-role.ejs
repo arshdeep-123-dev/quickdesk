@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Request Role Upgrade</title>
+    <link rel="preload" href="/styles/global.css" as="style">
+    <link rel="stylesheet" href="/styles/global.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-6">
+    <div class="max-w-lg mx-auto bg-white p-6 rounded shadow">
+        <h1 class="text-2xl font-bold mb-4">Request Role Upgrade</h1>
+        <form action="/role-requests/request" method="POST" class="space-y-4">
+            <div>
+                <label class="block font-semibold mb-1">Requested Role</label>
+                <select name="requestedRole" required class="border p-2 rounded w-full">
+                    <option value="agent">Agent</option>
+                    <option value="admin">Admin</option>
+                </select>
+            </div>
+            <div>
+                <label class="block font-semibold mb-1">Reason</label>
+                <textarea name="reason" placeholder="Why do you want this role?" class="border p-2 rounded w-full" rows="3" required></textarea>
+            </div>
+            <button class="bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded w-full">Submit Request</button>
+        </form>
+    </div>
+</body>
+</html>

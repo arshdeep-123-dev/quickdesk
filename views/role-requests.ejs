@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Role Upgrade Requests</title>
+    <link rel="preload" href="/styles/global.css" as="style">
+    <link rel="stylesheet" href="/styles/global.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-6">
+    <h1 class="text-2xl font-bold mb-4">Role Upgrade Requests</h1>
+    <% if (requests.length > 0) { %>
+        <table class="w-full bg-white rounded shadow">
+            <thead class="bg-gray-200">
+                <tr>
+                    <th class="p-2">User</th>
+                    <th class="p-2">Current Role</th>
+                    <th class="p-2">Requested Role</th>
+                    <th class="p-2">Reason</th>
+                    <th class="p-2">Status</th>
+                </tr>
+            </thead>
+            <tbody>
+                <% requests.forEach(req => { %>
+                    <tr class="border-b">
+                        <td class="p-2"><%= req.userName %></td>
+                        <td class="p-2"><%= req.currentRole %></td>
+                        <td class="p-2"><%= req.requestedRole %></td>
+                        <td class="p-2"><%= req.reason %></td>
+                        <td class="p-2"><%= req.status %></td>
+                    </tr>
+                <% }) %>
+            </tbody>
+        </table>
+    <% } else { %>
+        <p class="text-gray-500 italic">No role upgrade requests yet.</p>
+    <% } %>
+</body>
+</html>

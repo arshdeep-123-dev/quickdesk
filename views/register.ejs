@@ -1,21 +1,46 @@
 <!DOCTYPE html>
 <html>
 <head>
-    <title>Register</title>
+    <title>Register - QuickDesk</title>
+    <link rel="preload" href="/styles/global.css" as="style">
+    <link rel="stylesheet" href="/styles/global.css">
     <script src="https://cdn.tailwindcss.com"></script>
 </head>
-<body class="bg-gray-100 flex justify-center items-center h-screen">
-    <form action="/register" method="POST" class="bg-white p-8 shadow-md rounded">
-        <h1 class="text-2xl mb-4">Register</h1>
-        <input type="text" name="name" placeholder="Name" class="border p-2 w-full mb-4" required>
-        <input type="email" name="email" placeholder="Email" class="border p-2 w-full mb-4" required>
-        <input type="password" name="password" placeholder="Password" class="border p-2 w-full mb-4" required>
-        <select name="role" class="border p-2 w-full mb-4">
-            <option value="end-user">End User</option>
-            <option value="agent">Agent</option>
-            <option value="admin">Admin</option>
-        </select>
-        <button class="bg-green-500 text-white px-4 py-2 rounded">Register</button>
-    </form>
+<body class="bg-gradient-to-r from-green-500 to-blue-500 flex items-center justify-center h-screen">
+
+    <div class="bg-white p-8 rounded-lg shadow-lg w-96 transform transition hover:scale-105">
+        <h1 class="text-3xl font-bold text-center mb-6 text-gray-800">Create an Account</h1>
+        <form action="/register" method="POST" class="space-y-4">
+            <div>
+                <label class="block text-gray-700">Name</label>
+                <input type="text" name="name" class="border p-2 w-full rounded focus:ring-2 focus:ring-green-400" required>
+            </div>
+            <div>
+                <label class="block text-gray-700">Email</label>
+                <input type="email" name="email" class="border p-2 w-full rounded focus:ring-2 focus:ring-green-400" required>
+            </div>
+            <div>
+                <label class="block text-gray-700">Password</label>
+                <input type="password" name="password" class="border p-2 w-full rounded focus:ring-2 focus:ring-green-400" required>
+            </div>
+            <div>
+                <label class="block text-gray-700">Role</label>
+                    <select name="role" class="border p-2 w-full rounded focus:ring-2 focus:ring-green-400" required>
+                        <option value="customer">Customer</option>
+                        <option value="agent">Agent</option>
+                        <option value="admin">Admin</option>
+                    </select>
+            </div>
+            <button class="w-full bg-green-500 hover:bg-green-600 text-white px-4 py-2 rounded transition transform hover:scale-105">
+                Register
+            </button>
+        </form>
+
+        <p class="text-center mt-4 text-gray-600">
+            Already have an account? 
+            <a href="/login" class="text-green-500 hover:underline">Login</a>
+        </p>
+    </div>
+
 </body>
 </html>
