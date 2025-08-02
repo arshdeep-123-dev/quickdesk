@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Register</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 flex justify-center items-center h-screen">
+    <form action="/register" method="POST" class="bg-white p-8 shadow-md rounded">
+        <h1 class="text-2xl mb-4">Register</h1>
+        <input type="text" name="name" placeholder="Name" class="border p-2 w-full mb-4" required>
+        <input type="email" name="email" placeholder="Email" class="border p-2 w-full mb-4" required>
+        <input type="password" name="password" placeholder="Password" class="border p-2 w-full mb-4" required>
+        <select name="role" class="border p-2 w-full mb-4">
+            <option value="end-user">End User</option>
+            <option value="agent">Agent</option>
+            <option value="admin">Admin</option>
+        </select>
+        <button class="bg-green-500 text-white px-4 py-2 rounded">Register</button>
+    </form>
+</body>
+</html>

@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Agent Dashboard</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="p-6 bg-gray-100">
+    <h1 class="text-2xl mb-4">Agent Dashboard - <%= user.name %></h1>
+
+    
+    <form method="GET" action="/tickets/agent" class="flex space-x-2 mb-4">
+        <input type="text" name="search" placeholder="Search title..." class="border p-2">
+        <select name="status" class="border p-2">
+            <option>All</option>
+            <option>Open</option>
+            <option>In Progress</option>
+            <option>Resolved</option>
+            <option>Closed</option>
+        </select>
+        <button class="bg-blue-500 text-white px-4 py-2 rounded">Filter</button>
+    </form>
+
+
+    <table class="w-full bg-white shadow-md rounded">
+        <thead>
+            <tr class="bg-gray-200">
+                <th class="p-2">Title</th>
+                <th class="p-2">Category</th>
+                <th class="p-2">Status</th>
+                <th class="p-2">Created By</th>
+                <th class="p-2">Action</th>
+            </tr>
+        </thead>
+        <tbody>
+            <% tickets.forEach(ticket => { %>
+                <tr class="border-b">
+                    <td class="p-2"><a href="/tickets/<%= ticket._id %>" class="text-blue-600 underline"><%= ticket.title %></a></td>
+                    <td class="p-2"><%= ticket.category %></td>
+                    <td class="p-2"><%= ticket.status %></td>
+                    <td class="p-2"><%= ticket.createdBy.name %></td>
+                    <td class="p-2">
+                        <form action="/tickets/<%= ticket._id %>/status" method="POST">
+                            <select name="status" class="border p-1">
+                                <option value="Open">Open</option>
+                                <option value="In Progress">In Progress</option>
+                                <option value="Resolved">Resolved</option>
+                                <option value="Closed">Closed</option>
+                            </select>
+                            <button class="bg-blue-500 text-white px-2 py-1 rounded">Update</button>
+                        </form>
+                    </td>
+                </tr>
+            <% }) %>
+        </tbody>
+    </table>
+</body>
+</html>

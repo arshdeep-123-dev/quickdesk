@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Ticket Detail</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-gray-100 p-6">
+    <h1 class="text-2xl mb-4"><%= ticket.title %></h1>
+    <p><strong>Category:</strong> <%= ticket.category %></p>
+    <p><strong>Status:</strong> <%= ticket.status %></p>
+    <p><strong>Created By:</strong> <%= ticket.createdBy.name %></p>
+    <% if (ticket.assignedTo) { %>
+        <p><strong>Assigned To:</strong> <%= ticket.assignedTo.name %></p>
+    <% } %>
+    <p class="mb-4"><strong>Description:</strong> <%= ticket.description %></p>
+
+    <% if (ticket.attachment) { %>
+        <p><strong>Attachment:</strong></p>
+        <img src="/uploads/<%= ticket.attachment %>" class="max-w-sm mb-4">
+    <% } %>
+
+    <h2 class="text-xl mb-2">Comments</h2>
+    <div class="bg-white shadow-md rounded p-4 mb-4">
+        <% ticket.comments.forEach(comment => { %>
+            <div class="border-b pb-2 mb-2">
+                <p class="font-semibold"><%= comment.user.name %>:</p>
+                <p><%= comment.message %></p>
+                <small class="text-gray-500"><%= comment.date.toLocaleString() %></small>
+            </div>
+        <% }) %>
+    </div>
+
+    <form action="/tickets/<%= ticket._id %>/comment" method="POST" class="bg-white p-4 shadow-md rounded">
+        <textarea name="message" placeholder="Write a comment..." class="border p-2 w-full mb-4" required></textarea>
+        <button class="bg-green-500 text-white px-4 py-2 rounded">Add Comment</button>
+    </form>
+</body>
+</html>
